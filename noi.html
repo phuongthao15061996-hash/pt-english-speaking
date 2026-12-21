@@ -116,6 +116,9 @@ ul.list{text-align:left;margin:12px auto;max-width:520px;padding-left:20px}
         (wrong.length?'<p class="hint"><b>Các câu cần luyện thêm:</b></p><ul class="list">'+wrong.map(function(w){return '<li>'+esc(w.s)+' <small>('+w.best+'%)</small></li>'}).join('')+'</ul>':'')+
         '<div class="row"><button class="btn" id="again">Luyện lại 🔁</button><a class="btn main" id="bk" href="'+HOME+'" style="text-decoration:none">← Về trang bài tập</a></div>';
       $('#bk').onclick=goBack;
+      // Gửi kết quả thẳng về máy chủ (kèm vé của trang bài tập): điện thoại hay mất liên lạc giữa 2 tab nên không chỉ dựa vào postMessage
+      var TK=q.get('t');
+      if(TK&&/^[a-z0-9]{16,40}$/.test(TK)){fetch(API+(API.indexOf('?')>-1?'&':'?')+'api=speakdone&t='+TK+'&score='+score+'&total='+items.length).then(function(r){return r.json()}).then(function(d){if(d&&d.ok&&!sent){var p=main.querySelector('.sub');if(p)p.innerHTML+=' — đã lưu vào tài khoản của em ✅'}}).catch(function(){})}
       $('#again').onclick=function(){i=0;score=0;wrong=[];items=shuffle(d.speaking||[]).slice(0,10);step()};
     }
     step();
